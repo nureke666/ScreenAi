@@ -24,7 +24,7 @@ CLAUDE_KEY = os.getenv("CLAUDE_API_KEY")
 
 # Models
 GEMINI_MODEL = "gemini-2.5-flash"
-CLAUDE_MODEL = "claude-sonnet-4-5-20250929"
+CLAUDE_MODEL = "claude-sonnet-5-6"
 
 # Prompt
 PROMPT = (
