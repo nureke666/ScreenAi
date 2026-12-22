@@ -119,7 +119,7 @@ def run_claude(screenshot):
         print(f"🚀 Запрос к {CLAUDE_MODEL}...")
         response = client.messages.create(
             model=CLAUDE_MODEL,
-            max_tokens=1024,
+            max_tokens=16000,  # размышления модели тоже входят в лимит
             messages=[{
                 "role": "user",
                 "content": [
@@ -128,13 +128,8 @@ def run_claude(screenshot):
                 ]
             }]
         )
-        raw_text = ""
-        if response.content and len(response.content) > 0:
-            first_content = response.content[0]
-            if isinstance(first_content, dict):
-                raw_text = first_content.get("text", "") or ""
-            else:
-                raw_text = getattr(first_content, 'text', '') or ''
+        # Первым может идти блок thinking, ответ — в блоках text
+        raw_text = "".join(block.text for block in response.content if block.type == "text")
         answer = extract_answer(raw_text)
 
         print("\n" + "=" * 10 + " CLAUDE " + "=" * 10)
@@ -158,7 +153,7 @@ def main():
         if current_mode is None:
             print("\nВыбери режим:")
             print("1. Google Gemini (Ротация ключей)")
-            print("2. Claude 3.5 Sonnet")
+            print("2. Claude Sonnet")
             choice = input(">> ").strip()
 
             if choice == "1":
